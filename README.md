@@ -26,7 +26,7 @@ salary-advisor-flask/
 │   ├── __init__.py
 │   ├── resume_parser.py      ← PDF text extraction (PyPDF2)
 │   ├── salary_scraper.py     ← Web scraping (BeautifulSoup + BLS API)
-│   └── llm_analyzer.py       ← Claude LLM integration (Anthropic API)
+│   └── llm_analyzer.py       ← Groq LLM integration (llama-3.3-70b-versatile)
 │
 ├── templates/
 │   ├── index.html            ← Input form page
@@ -53,14 +53,12 @@ If not installed, download from https://www.python.org/downloads/
 
 ---
 
-### STEP 2 — Get your Anthropic API Key (FREE)
+### STEP 2 — Get your FREE Groq API Key
 
-1. Go to https://console.anthropic.com
-2. Sign up for a free account
+1. Go to https://console.groq.com
+2. Sign up for a free account (no credit card needed)
 3. Click **"API Keys"** in the sidebar
-4. Click **"Create Key"** → copy the key (starts with `sk-ant-...`)
-
-> Your Northeastern email qualifies for Claude's free tier.
+4. Click **"Create API Key"** → copy the key (starts with `gsk_...`)
 
 ---
 
@@ -98,7 +96,7 @@ You'll see `(venv)` appear in the terminal — that means it's active.
 pip install -r requirements.txt
 ```
 
-This installs: Flask, PyPDF2, anthropic, beautifulsoup4, requests, python-dotenv
+This installs: Flask, PyPDF2, groq, beautifulsoup4, requests, python-dotenv
 
 ---
 
@@ -110,8 +108,8 @@ cp .env.example .env
 
 Then open `.env` in VS Code and replace the placeholder:
 ```
-ANTHROPIC_API_KEY=sk-ant-your-actual-key-here
-FLASK_SECRET_KEY=pick-any-random-string-here
+GROQ_API_KEY=gsk_your_actual_key_here
+FLASK_SECRET_KEY=pick_any_random_string_here
 FLASK_DEBUG=True
 ```
 
@@ -120,7 +118,7 @@ FLASK_DEBUG=True
 ### STEP 7 — Run the application
 
 ```bash
-python app.py
+python3 app.py
 ```
 
 You should see:
@@ -158,16 +156,16 @@ Go to: **http://127.0.0.1:5000**
 | Resume parsing | **PyPDF2** | Extract text from uploaded PDF |
 | Salary data | **BeautifulSoup4 + requests** | Scrape Indeed/Glassdoor |
 | Official data | **BLS OEWS API** | Free govt salary database |
-| LLM analysis | **Anthropic Claude API** | Resume analysis + recommendations |
+| LLM analysis | **Groq API (llama-3.3-70b-versatile)** | Resume analysis + recommendations |
 | Frontend | **Jinja2 templates** | HTML/CSS/JS rendered by Flask |
 
 ---
 
 ## 💸 Cost
 
-- **Anthropic API:** ~$0.01–$0.05 per analysis (Sonnet pricing)
-- **All other APIs:** 100% free (BLS is a US government API)
-- New Anthropic accounts get $5 free credits — enough for 100+ test runs
+- **Groq API:** 100% Free — no credit card needed
+- **All other APIs:** 100% Free (BLS is a US government API)
+- Groq free tier is more than enough for development and testing
 
 ---
 
@@ -176,8 +174,9 @@ Go to: **http://127.0.0.1:5000**
 | Problem | Fix |
 |---------|-----|
 | `ModuleNotFoundError` | Make sure venv is active and you ran `pip install -r requirements.txt` |
-| `ANTHROPIC_API_KEY not set` | Check your `.env` file has the real key |
+| `GROQ_API_KEY not set` | Check your `.env` file has the real key |
 | `Port 5000 already in use` | Change `port=5000` to `port=5001` in `app.py` |
+| `pip not found` | Use `pip3` instead of `pip` on Mac |
 | PDF shows "could not extract text" | The PDF may be image-scanned; analysis continues without resume |
 | Salary scraping returns fallback | BeautifulSoup scraping is best-effort; official BLS data is used when possible |
 
